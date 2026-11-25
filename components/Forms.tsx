@@ -9,10 +9,10 @@ type Status = "idle" | "sending" | "sent" | "mail" | "error" | "needContact";
 type F = Dict["form"];
 
 /**
- * Sends a form to the endpoint in site.config.ts, or, until one is set,
- * opens the visitor's email app with everything filled in.
+ * Sends a form to Netlify Forms (see site.config.ts), falling back to the
+ * visitor's email app with everything filled in.
  */
-function useSubmit(t: F, subject: string, labels: Record<string, string>) {
+function useSubmit(t: F, formName: string, subject: string, labels: Record<string, string>) {
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -20,32 +20,35 @@ function useSubmit(t: F, subject: string, labels: Record<string, string>) {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (data.company) return; // spam trap: real visitors never fill this in
-    delete data.company;
     if ("phone" in data && !data.phone?.trim() && !data.email?.trim()) {
       setStatus("needContact");
       return;
     }
-    if (!site.formEndpoint) {
+
+    const openEmail = () => {
       const body = Object.entries(data)
-        .filter(([, v]) => v.trim())
+        .filter(([k, v]) => k !== "company" && v.trim())
         .map(([k, v]) => `${labels[k] ?? k}: ${v}`)
         .join("\n");
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("mail");
-      return;
-    }
+    };
+
+    if (site.forms !== "netlify") return openEmail();
+
+    // Netlify Forms: post to the static copy of the form in public/__forms.html
     setStatus("sending");
     try {
-      const res = await fetch(site.formEndpoint, {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ _subject: subject, ...data }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": formName, ...data }).toString(),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) throw new Error(String(res.status));
       form.reset();
       setStatus("sent");
     } catch {
-      setStatus("error");
+      openEmail(); // not on Netlify (e.g. a local preview) or it failed: fall back to email
     }
   }
 
@@ -91,7 +94,7 @@ export function TrialForm({ t }: { t: F }) {
     parentName: t.parentName, phone: t.phone, email: t.email, schoolYear: t.schoolYear, examYear: t.examYear,
     subjects: t.subjects, times: t.times, heard: t.heard, message: t.message,
   };
-  const { status, onSubmit, message } = useSubmit(t, "Free trial request", labels);
+  const { status, onSubmit, message } = useSubmit(t, "free-trial", "Free trial request", labels);
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2" noValidate={false}>
@@ -140,7 +143,7 @@ export function ContactForm({ t }: { t: F }) {
   const id = useId();
   const f = (n: string) => `${id}-${n}`;
   const labels = { parentName: t.parentName, phone: t.phone, email: t.email, message: t.message };
-  const { status, onSubmit, message } = useSubmit(t, "Pi Education enquiry", labels);
+  const { status, onSubmit, message } = useSubmit(t, "contact", "Pi Education enquiry", labels);
 
   return (
     <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">

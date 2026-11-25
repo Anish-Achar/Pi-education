@@ -29,10 +29,12 @@ export const site = {
   email: "pieducation.ie@gmail.com",
 
   /**
-   * TODO: a form service endpoint (e.g. a Formspree URL) for the free-trial and contact forms.
-   * Until it is set, sending a form opens the visitor's email app with everything filled in.
+   * Where the free-trial and contact forms go.
+   * "netlify": collected by Netlify Forms (see the Forms tab in Netlify; turn on email
+   * notifications there). If sending ever fails, the visitor's email app opens instead.
+   * "email": always open the visitor's email app with the details filled in.
    */
-  formEndpoint: "",
+  forms: "netlify" as "netlify" | "email",
 
   /** The founder's Leaving Cert result, shown on the home page. */
   founderPoints: 625,
