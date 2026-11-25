@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { Rich } from "@/components/Rich";
+import { Symbols } from "@/components/Symbols";
 import { cn } from "@/lib/cn";
 
 export function Arrow() {
@@ -63,11 +65,12 @@ export function d(ms: number): CSSProperties {
 
 export function PageHead({ eyebrow, title, lede, children }: { eyebrow: string; title: string; lede?: string; children?: ReactNode }) {
   return (
-    <section className="mist border-b border-line">
-      <div className="wrap py-16 md:py-24">
+    <section className="grid-bg relative overflow-hidden border-b border-line">
+      <Symbols className="max-md:opacity-60" />
+      <div className="wrap relative py-16 md:py-24">
         <p className="eyebrow rise">{eyebrow}</p>
         <h1 className="h-page rise mt-4 max-w-[20ch]" style={d(80)}>
-          {title}
+          <Rich text={title} />
         </h1>
         {lede ? (
           <p className="lede rise mt-5 max-w-[56ch]" style={d(160)}>
@@ -89,7 +92,7 @@ export function SectionTitle({ eyebrow, title, lede }: { eyebrow?: string; title
     <div className="max-w-[640px]">
       {eyebrow ? <p className="eyebrow reveal">{eyebrow}</p> : null}
       <h2 className="h-section reveal mt-3" style={d(60)}>
-        {title}
+        <Rich text={title} delay={350} />
       </h2>
       {lede ? (
         <p className="lede reveal mt-4" style={d(120)}>

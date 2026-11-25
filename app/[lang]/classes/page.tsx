@@ -31,8 +31,8 @@ export default async function Classes({ params }: PageProps<"/[lang]/classes">) 
           <SectionTitle eyebrow={h.methodEyebrow} title={h.methodTitle} />
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {h.method.map((m, i) => (
-              <li key={m.title} className="card reveal p-7" style={d(i * 90)}>
-                <span className="num grid h-10 w-10 place-items-center rounded-full bg-navy font-serif text-[1.2rem] font-semibold text-white">{i + 1}</span>
+              <li key={m.title} className="card lift reveal p-7" style={d(i * 90)}>
+                <span className="nbadge">{i + 1}</span>
                 <h3 className="h-card mt-5">{m.title}</h3>
                 <p className="muted mt-2">{m.text}</p>
               </li>

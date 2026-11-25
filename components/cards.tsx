@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CountUp } from "@/components/CountUp";
 import { Ph, PhBlock } from "@/components/ui";
 import markWhite from "@/public/brand/logo-mark-white.png";
 import type { Dict } from "@/content/en";
@@ -18,13 +19,13 @@ export function ResultsCard({ t }: { t: Dict }) {
         <span className="text-[0.8rem] font-semibold tracking-[0.12em] uppercase">{r.label}</span>
         <Image src={markWhite} alt="" aria-hidden="true" className="h-7 w-auto" />
       </figcaption>
-      <table className="num w-full text-[0.95rem]">
+      <table className="num rows-in w-full text-[0.95rem]">
         <thead className="sr-only">
           <tr><th>{r.subject}</th><th>Grade</th><th>{t.common.points}</th></tr>
         </thead>
         <tbody>
           {rows.map((name, i) => (
-            <tr key={i} className="border-b border-line">
+            <tr key={i} className="border-b border-line" style={{ "--i": i } as React.CSSProperties}>
               <td className="px-6 py-2.5">
                 {name ? (
                   <span>{r.hl}{/^[a-z]/i.test(r.hl) ? " " : ""}{name}</span>
@@ -36,16 +37,16 @@ export function ResultsCard({ t }: { t: Dict }) {
               <td className="px-6 py-2.5 text-right">100</td>
             </tr>
           ))}
-          <tr className="border-b border-line text-ink-2">
+          <tr className="border-b border-line text-ink-2" style={{ "--i": 6 } as React.CSSProperties}>
             <td className="px-6 py-2.5" colSpan={2}>{r.bonus}</td>
             <td className="px-6 py-2.5 text-right">+25</td>
           </tr>
         </tbody>
         <tfoot>
-          <tr className="bg-mist">
+          <tr className="bg-mist" style={{ "--i": 7 } as React.CSSProperties}>
             <td className="px-6 py-4 font-semibold" colSpan={2}>{r.total}</td>
             <td className="px-6 py-4 text-right font-serif text-[2rem] leading-none font-semibold text-navy">
-              {site.founderPoints}
+              <CountUp value={String(site.founderPoints)} duration={1800} />
             </td>
           </tr>
         </tfoot>
@@ -57,7 +58,7 @@ export function ResultsCard({ t }: { t: Dict }) {
 
 export function TutorCard({ tutor, t }: { tutor: Tutor; t: Dict }) {
   return (
-    <article className="card flex h-full flex-col overflow-hidden">
+    <article className="card lift flex h-full flex-col overflow-hidden">
       {tutor.photo ? (
         <Image src={tutor.photo} alt={tutor.name ?? ""} width={600} height={600} className="aspect-square w-full object-cover" />
       ) : (

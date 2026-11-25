@@ -45,7 +45,7 @@ export const en = {
   } as Record<string, string>,
   home: {
     eyebrow: "Online grinds · Leaving Cert & Junior Cycle",
-    title: "Learn from students who scored 600+.",
+    title: "Learn from students who scored [[600+]].",
     lede: "One-to-one or groups of two, never big classes. Every tutor is a Trinity College student in the top 3% of Leaving Cert results.",
     secondary: "How our classes work",
     stats: [
@@ -63,18 +63,18 @@ export const en = {
       total: "Total",
       note: "Six H1 grades plus the Higher Level Maths bonus: the highest score possible.",
     },
-    smallTitle: "Never big classes. On purpose.",
+    smallTitle: "Never big classes. ((On purpose.))",
     smallText:
       "In a big grinds class you mostly copy notes and hope it clicks. With one or two students, the tutor sees straight away where your child is stuck, and fixes it on the spot.",
     methodEyebrow: "How we teach",
-    methodTitle: "Understanding first. Then practice until it sticks.",
+    methodTitle: "Understanding first. Then {{practice}} until it sticks.",
     method: [
       { title: "The why", text: "We teach the reasoning behind each topic, so it's understood, not memorised." },
       { title: "Every question type", text: "Worked examples for every type of question that comes up in the exam." },
       { title: "Practice to independence", text: "Extra practice until your child can do it on their own." },
     ],
     pace: "Quick learner? We move ahead. Need more time on the basics? We slow down and build those first.",
-    whyTitle: "Why families choose Pi",
+    whyTitle: "Why families choose [[Pi]]",
     why: [
       { title: "Top-scoring tutors", text: "Tutors with 99% in Maths, Physics, Chemistry, Biology and English." },
       { title: "Notes by a max-points student", text: "Every note is written and revised by our 625-point founder." },
@@ -83,33 +83,33 @@ export const en = {
       { title: "Online, no travel", text: "60-minute classes from home. Every class is recorded and sent on if your child wants to rewatch it." },
       { title: "Free trial class", text: "A free 30-minute class first, so you can see how we teach before deciding." },
     ],
-    formatsTitle: "Two ways to learn",
-    subjectsTitle: "Subjects we teach",
+    formatsTitle: "Two ways to {{learn}}",
+    subjectsTitle: "Subjects we [[teach]]",
     subjectsLede: "Every subject is taught by a tutor who got a H1 in it.",
     founderEyebrow: "Led by our founder",
-    founderTitle: "Zeyu Huang, 625 points",
+    founderTitle: "Zeyu Huang, [[625]] points",
     founderText:
       "Zeyu scored the maximum possible in the Leaving Cert. He writes and revises all of Pi Education's notes, and runs the free weekly masterclasses himself.",
-    howTitle: "How to get started",
+    howTitle: "How to get [[started]]",
     how: [
       { title: "Book a free trial", text: "A free 30-minute class online, with no commitment." },
       { title: "Matched with a tutor", text: "A tutor who got a H1 in that subject." },
       { title: "Weekly 60-minute classes", text: "One-to-one or in a pair, with homework set for your child's level." },
       { title: "Steady progress", text: "Recordings on request, and a tutor who knows exactly where your child is." },
     ],
-    tutorsTitle: "Meet the tutors",
+    tutorsTitle: "Meet the {{tutors}}",
     tutorsLede: "Current Trinity College students who sat the exam recently, and finished in the top 3%.",
     reviewsTitle: "What parents say",
-    faqTitle: "Common questions",
+    faqTitle: "Common {{questions}}",
   },
   cta: {
-    title: "Try a free 30-minute class.",
+    title: "Try a ((free)) 30-minute class.",
     text: "Meet a tutor, see how a class works and decide afterwards. No payment and no commitment.",
     or: "or email",
   },
   classesPage: {
     eyebrow: "Classes",
-    title: "Small classes, real understanding",
+    title: "Small classes, {{real}} understanding",
     lede: "Online 60-minute classes for the Leaving Cert and Junior Cycle, one-to-one or in groups of two.",
     formats: [
       {
@@ -139,7 +139,7 @@ export const en = {
   },
   tutorsPage: {
     eyebrow: "Tutors",
-    title: "Tutors in the top 3%",
+    title: "Tutors in the [[top 3%]]",
     lede: "Every Pi Education tutor is a current Trinity College student who scored 600+ in the Leaving Cert, is in the top 3% of Leaving Cert results, and got a H1 in the subject they teach.",
     course: "Course",
     teaches: "Teaches",
@@ -147,7 +147,7 @@ export const en = {
   },
   aboutPage: {
     eyebrow: "About",
-    title: "Tutoring by students who've just done it",
+    title: "Tutoring by students who've {{just done it}}",
     lede: "Pi Education was founded by Trinity College students who did well in the Leaving Cert and wanted to pass on exactly how.",
     storyTitle: "Our story",
     story: [
@@ -165,7 +165,7 @@ export const en = {
   reviewsPage: { eyebrow: "Reviews", title: "What parents and students say" },
   faqPage: {
     eyebrow: "FAQ",
-    title: "Questions and answers",
+    title: "Questions and [[answers]]",
     items: [
       { q: "How does the free trial work?", a: "Book a 30-minute online class. Your child meets a tutor and tries a real lesson. There's no payment and no obligation to continue." },
       { q: "How much do classes cost?", a: "Fees depend on the level and the type of class, so please get in touch and we'll explain the options. The first 30-minute trial class is free." },
@@ -182,7 +182,7 @@ export const en = {
   },
   contactPage: {
     eyebrow: "Contact",
-    title: "Get in touch",
+    title: "Get in [[touch]]",
     lede: "Questions about classes, tutors or fees? Send us a message and we'll reply as soon as we can.",
     emailLabel: "Email",
     languages: "We're happy to talk with parents in English or Chinese.",
@@ -214,7 +214,7 @@ export const en = {
   },
   bookPage: {
     eyebrow: "Free trial",
-    title: "Book a free 30-minute trial",
+    title: "Book a [[free]] 30-minute trial",
     lede: "Tell us a little about your child and when suits you. We'll confirm a time and match them with a tutor who got a H1 in the subject.",
     coverTitle: "In the trial",
     cover: ["Meet a tutor who got a H1 in the subject", "Try a real lesson", "Talk about goals and the exam", "Ask anything, with no commitment"],

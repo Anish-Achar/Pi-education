@@ -47,8 +47,9 @@ export function Nav({ lang, t }: { lang: string; t: Dict["nav"] }) {
             hrefLang={other === "zh" ? "zh-Hans" : "en-IE"}
             lang={other === "zh" ? "zh-Hans" : "en-IE"}
             className="btn btn-line btn-sm"
-            aria-label={t.switchLabel}
+            title={t.switchLabel}
           >
+            <span className="sr-only">{t.switchLabel}: </span>
             {t.switchTo}
           </Link>
           <Link href={href(lang, "/book")} className="btn btn-gold btn-sm hidden sm:inline-flex">

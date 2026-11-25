@@ -47,7 +47,7 @@ export const zh: Dict = {
   },
   home: {
     eyebrow: "线上补习 · 高考与初中会考",
-    title: "跟高考600分以上的学长学姐学习。",
+    title: "跟高考[[600分以上]]的学长学姐学习。",
     lede: "只开一对一或两人小班，绝不开大班。每位导师都是高考成绩位列前3%的圣三一大学学生。",
     secondary: "了解课程方式",
     stats: [
@@ -65,17 +65,17 @@ export const zh: Dict = {
       total: "总分",
       note: "六门H1，加上高级数学加分，达到满分。",
     },
-    smallTitle: "绝不开大班，这是我们的原则。",
+    smallTitle: "绝不开大班，((这是我们的原则。))",
     smallText: "在大班补习里，学生多半只是抄笔记，希望自己能听懂。一对一或两人小班，导师能立刻发现孩子卡在哪里，当场解决。",
     methodEyebrow: "教学方法",
-    methodTitle: "先真正理解，再练到熟练。",
+    methodTitle: "先真正理解，再{{练到熟练}}。",
     method: [
       { title: "讲清原理", text: "讲解每个知识点背后的道理，让孩子真正理解，而不是死记硬背。" },
       { title: "覆盖所有题型", text: "针对考试中出现的每一种题型，逐一讲解例题。" },
       { title: "练到独立完成", text: "反复练习，直到孩子能独立解题。" },
     ],
     pace: "学得快，我们就往前推进；基础需要加强，我们就放慢节奏，先把基础打牢。",
-    whyTitle: "家长选择 Pi 的理由",
+    whyTitle: "家长选择 [[Pi]] 的理由",
     why: [
       { title: "高分导师", text: "导师在数学、物理、化学、生物和英语中取得99%的成绩。" },
       { title: "满分学生编写的笔记", text: "所有笔记均由625分的创始人亲自编写和修订。" },
@@ -84,32 +84,32 @@ export const zh: Dict = {
       { title: "线上上课，无需奔波", text: "在家上60分钟课程。每节课都有录像，孩子需要回看时我们会发送。" },
       { title: "免费试听课", text: "先上一节30分钟免费课，了解我们的教学方式后再决定。" },
     ],
-    formatsTitle: "两种上课方式",
-    subjectsTitle: "开设科目",
+    formatsTitle: "两种{{上课方式}}",
+    subjectsTitle: "开设[[科目]]",
     subjectsLede: "每门科目都由在该科目取得H1的导师授课。",
     founderEyebrow: "创始人",
-    founderTitle: "Zeyu Huang，高考625分",
+    founderTitle: "Zeyu Huang，高考[[625]]分",
     founderText: "Zeyu 在高考中取得满分。他亲自编写和修订 Pi Education 的所有笔记，并亲自主讲每周免费大师课。",
-    howTitle: "如何开始",
+    howTitle: "如何[[开始]]",
     how: [
       { title: "预约免费试听", text: "30分钟线上免费课程，没有任何承诺。" },
       { title: "匹配导师", text: "安排在该科目取得H1的导师。" },
       { title: "每周60分钟课程", text: "一对一或两人小班，并按孩子的水平布置作业。" },
       { title: "稳步提升", text: "可索取课堂录像，导师清楚掌握孩子的学习情况。" },
     ],
-    tutorsTitle: "认识我们的导师",
+    tutorsTitle: "认识我们的{{导师}}",
     tutorsLede: "圣三一大学在读生，刚经历过考试，高考成绩位列前3%。",
     reviewsTitle: "家长评价",
-    faqTitle: "常见问题",
+    faqTitle: "常见{{问题}}",
   },
   cta: {
-    title: "先来上一节30分钟免费试听课。",
+    title: "先来上一节((免费))30分钟试听课。",
     text: "认识导师、体验课堂，上完再决定。无需付费，没有任何承诺。",
     or: "或发邮件至",
   },
   classesPage: {
     eyebrow: "课程",
-    title: "小班教学，真正理解",
+    title: "小班教学，{{真正理解}}",
     lede: "高考与初中会考60分钟线上课程，一对一或两人小班。",
     formats: [
       {
@@ -139,7 +139,7 @@ export const zh: Dict = {
   },
   tutorsPage: {
     eyebrow: "导师团队",
-    title: "成绩位列前3%的导师",
+    title: "成绩位列[[前3%]]的导师",
     lede: "Pi Education 的每位导师都是圣三一大学在读生，高考成绩600分以上、位列前3%，并在所教科目中取得H1。",
     course: "所读专业",
     teaches: "教授科目",
@@ -147,7 +147,7 @@ export const zh: Dict = {
   },
   aboutPage: {
     eyebrow: "关于我们",
-    title: "由刚考完的优秀学生来辅导",
+    title: "由{{刚考完}}的优秀学生来辅导",
     lede: "Pi Education 由在高考中取得优异成绩的圣三一大学学生创办，希望把成功的方法原原本本地传授给下一届学生。",
     storyTitle: "我们的故事",
     story: [
@@ -165,7 +165,7 @@ export const zh: Dict = {
   reviewsPage: { eyebrow: "评价", title: "家长与学生的评价" },
   faqPage: {
     eyebrow: "常见问题",
-    title: "常见问题解答",
+    title: "常见问题[[解答]]",
     items: [
       { q: "免费试听课如何进行？", a: "预约一节30分钟线上课。孩子会与导师见面并体验一节真实课程，无需付费，也没有继续上课的义务。" },
       { q: "课程收费多少？", a: "费用取决于年级和课程类型，请联系我们了解具体方案。首次30分钟试听课免费。" },
@@ -182,7 +182,7 @@ export const zh: Dict = {
   },
   contactPage: {
     eyebrow: "联系我们",
-    title: "联系我们",
+    title: "[[联系]]我们",
     lede: "对课程、导师或收费有疑问？请给我们留言，我们会尽快回复。",
     emailLabel: "电子邮箱",
     languages: "我们乐意用中文或英文与家长沟通。",
@@ -214,7 +214,7 @@ export const zh: Dict = {
   },
   bookPage: {
     eyebrow: "免费试听",
-    title: "预约30分钟免费试听课",
+    title: "预约30分钟[[免费]]试听课",
     lede: "请简单介绍孩子的情况和方便的时间。我们会确认时间，并安排在该科目取得H1的导师。",
     coverTitle: "试听课内容",
     cover: ["认识在该科目取得H1的导师", "体验一节真实课程", "沟通学习目标与考试要求", "随时提问，没有任何承诺"],

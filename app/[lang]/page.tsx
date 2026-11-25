@@ -3,7 +3,11 @@ import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { Formats } from "@/components/Formats";
 import { ResultsCard, ReviewCard, SubjectList, TutorCard } from "@/components/cards";
+import { CountUp } from "@/components/CountUp";
+import { Rich } from "@/components/Rich";
+import { Symbols } from "@/components/Symbols";
 import { Btn, d, PhBlock, SectionTitle } from "@/components/ui";
+import { LC_SUBJECTS, JC_SUBJECTS } from "@/components/cards";
 import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 import mark from "@/public/brand/logo-mark-white.png";
@@ -22,11 +26,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       {/* hero */}
-      <section className="mist overflow-hidden border-b border-line">
-        <div className="wrap grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr]">
+      <section className="grid-bg relative overflow-hidden border-b border-line">
+        <Symbols className="max-md:opacity-60" />
+        <div className="wrap relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <p className="eyebrow rise">{h.eyebrow}</p>
-            <h1 className="h-display rise mt-4" style={d(80)}>{h.title}</h1>
+            <h1 className="h-display rise mt-4" style={d(80)}><Rich text={h.title} delay={650} /></h1>
             <p className="lede rise mt-6 max-w-[48ch]" style={d(160)}>{h.lede}</p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={d(240)}>
               <Btn href={href(lang, "/book")}>{t.common.trialCta}</Btn>
@@ -37,25 +42,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <ResultsCard t={t} />
           </div>
         </div>
-        <dl className="wrap grid grid-cols-2 border-t border-line lg:grid-cols-4">
+        <dl className="wrap relative grid grid-cols-2 gap-3 pb-10 lg:grid-cols-4">
           {h.stats.map((s, i) => (
-            <div
-              key={s.value}
-              className="rise flex flex-col-reverse gap-1 border-line py-6 pr-4 max-lg:even:pl-5 max-lg:nth-[n+3]:border-t lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
-              style={d(380 + i * 70)}
-            >
-              <dt className="text-[0.9rem] text-ink-2">{s.label}</dt>
-              <dd className="num font-serif text-[2.2rem] leading-none font-semibold text-navy">{s.value}</dd>
+            <div key={s.value} className="stat rise flex flex-col-reverse gap-1.5" style={d(420 + i * 80)}>
+              <dt className="text-[0.88rem] leading-snug text-ink-2">{s.label}</dt>
+              <dd className="font-serif text-[2.3rem] leading-none font-bold text-navy">
+                <CountUp value={s.value} />
+              </dd>
             </div>
           ))}
         </dl>
+        {/* subjects drifting past */}
+        <div className="ticker relative border-t border-line bg-paper/70 py-4" aria-hidden="true">
+          {[0, 1].map((k) => (
+            <ul key={k} className="ticker-track">
+              {[...LC_SUBJECTS.map((x) => `${t.levels.lc} · ${t.subjectNames[x]}`), ...JC_SUBJECTS.map((x) => `${t.levels.jc} · ${t.subjectNames[x]}`)].map((x) => (
+                <li key={x} className="rounded-[10px] border border-line-2 bg-paper px-3.5 py-1.5 text-[0.85rem] font-semibold whitespace-nowrap text-navy">{x}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </section>
 
       {/* never big classes */}
-      <section className="relative overflow-hidden bg-navy text-white">
+      <section className="on-dark grid-bg-dark relative overflow-hidden bg-navy text-white">
         <Image src={mark} alt="" aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 w-[420px] opacity-[0.07] max-md:w-[280px]" />
         <div className="wrap relative grid items-center gap-8 py-16 md:grid-cols-[1fr_1.1fr] md:py-20">
-          <h2 className="h-section reveal">{h.smallTitle}</h2>
+          <h2 className="h-section reveal"><Rich text={h.smallTitle} delay={300} /></h2>
           <p className="reveal text-[1.15rem] leading-relaxed text-white/85" style={d(80)}>{h.smallText}</p>
         </div>
       </section>
@@ -66,8 +79,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <SectionTitle eyebrow={h.methodEyebrow} title={h.methodTitle} />
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {h.method.map((m, i) => (
-              <li key={m.title} className="card reveal p-7" style={d(i * 90)}>
-                <span className="num grid h-10 w-10 place-items-center rounded-full bg-navy font-serif text-[1.2rem] font-semibold text-white">{i + 1}</span>
+              <li key={m.title} className="card lift reveal p-7" style={d(i * 90)}>
+                <span className="nbadge">{i + 1}</span>
                 <h3 className="h-card mt-5">{m.title}</h3>
                 <p className="muted mt-2">{m.text}</p>
               </li>
@@ -83,7 +96,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <SectionTitle title={h.whyTitle} />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {h.why.map((w, i) => (
-              <article key={w.title} className="card reveal p-6" style={d((i % 3) * 70)}>
+              <article key={w.title} className="card lift reveal p-6" style={d((i % 3) * 70)}>
                 <span className="block h-1 w-10 rounded-full bg-gold" aria-hidden="true" />
                 <h3 className="h-card mt-4">{w.title}</h3>
                 <p className="muted mt-2 text-[0.98rem]">{w.text}</p>
@@ -150,9 +163,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <SectionTitle title={h.howTitle} />
           <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {h.how.map((step, i) => (
-              <li key={step.title} className="reveal border-t-2 border-navy pt-5" style={d(i * 80)}>
-                <span className="num font-serif text-[1.6rem] font-semibold text-gold-ink">{i + 1}</span>
-                <h3 className="h-card mt-2">{step.title}</h3>
+              <li key={step.title} className="card lift reveal p-6" style={d(i * 80)}>
+                <span className="nbadge nbadge-gold">{i + 1}</span>
+                <h3 className="h-card mt-4">{step.title}</h3>
                 <p className="muted mt-2 text-[0.98rem]">{step.text}</p>
               </li>
             ))}

@@ -6,7 +6,7 @@ export function Formats({ t }: { t: Dict }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {t.classesPage.formats.map((f, i) => (
-        <article key={f.title} className="card reveal flex flex-col p-7" style={d(i * 80)}>
+        <article key={f.title} className="card lift reveal flex flex-col p-7" style={d(i * 80)}>
           <div className="flex items-end gap-2" aria-hidden="true">
             <span className="h-7 w-7 rounded-full bg-gold" />
             {Array.from({ length: i + 1 }).map((_, k) => (
