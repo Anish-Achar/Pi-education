@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
 import { ReviewCard } from "@/components/cards";
 import { d, PageHead } from "@/components/ui";
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/reviews">)
 
 export default async function Reviews({ params }: PageProps<"/[lang]/reviews">) {
   const { lang } = await params;
+  if (!site.showReviews) notFound();
   const t = getDict(lang);
   return (
     <>

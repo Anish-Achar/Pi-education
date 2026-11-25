@@ -15,7 +15,13 @@ export default async function Tutors({ params }: PageProps<"/[lang]/tutors">) {
   const t = getDict(lang);
   return (
     <>
-      <PageHead eyebrow={t.tutorsPage.eyebrow} title={t.tutorsPage.title} lede={t.tutorsPage.lede} />
+      <PageHead eyebrow={t.tutorsPage.eyebrow} title={t.tutorsPage.title} lede={t.tutorsPage.lede}>
+        <ul className="flex flex-wrap gap-2">
+          {t.tutorsPage.badges.map((b) => (
+            <li key={b} className="rounded-full bg-navy px-4 py-2 text-[0.9rem] font-semibold text-white">{b}</li>
+          ))}
+        </ul>
+      </PageHead>
       <section className="section">
         <h2 className="sr-only">{t.tutorsPage.title}</h2>
         <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

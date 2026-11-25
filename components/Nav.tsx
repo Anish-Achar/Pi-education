@@ -32,7 +32,7 @@ export function Nav({ lang, t }: { lang: string; t: Dict["nav"] }) {
     <header className="nav-bar">
       <div className="wrap flex h-[68px] items-center gap-4">
         <Link href={href(lang)} aria-label="Pi Education" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo size={42} compact />
         </Link>
         <nav aria-label="Main" className="ml-auto hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (

@@ -23,9 +23,8 @@ export const HTML_LANG: Record<Locale, string> = { en: "en-IE", zh: "zh-Hans" };
 
 /** Pages in the navigation, in order. Keys match dict.nav. */
 export const NAV = [
-  { key: "subjects", path: "/subjects" },
+  { key: "classes", path: "/classes" },
   { key: "tutors", path: "/tutors" },
-  { key: "pricing", path: "/pricing" },
   { key: "about", path: "/about" },
   { key: "faq", path: "/faq" },
   { key: "contact", path: "/contact" },

@@ -1,9 +1,12 @@
+import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
-import { Price, ResultsCard, ReviewCard, SubjectList, TutorCard } from "@/components/cards";
-import { Btn, d, Ph, SectionTitle } from "@/components/ui";
+import { Formats } from "@/components/Formats";
+import { ResultsCard, ReviewCard, SubjectList, TutorCard } from "@/components/cards";
+import { Btn, d, PhBlock, SectionTitle } from "@/components/ui";
 import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
+import mark from "@/public/brand/logo-mark-white.png";
 import { site } from "@/site.config";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
@@ -24,73 +27,105 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div>
             <p className="eyebrow rise">{h.eyebrow}</p>
             <h1 className="h-display rise mt-4" style={d(80)}>{h.title}</h1>
-            <p className="lede rise mt-6 max-w-[50ch]" style={d(160)}>{h.lede}</p>
+            <p className="lede rise mt-6 max-w-[48ch]" style={d(160)}>{h.lede}</p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={d(240)}>
               <Btn href={href(lang, "/book")}>{t.common.trialCta}</Btn>
-              <Btn href={href(lang, "/subjects")} variant="line" arrow={false}>{h.secondary}</Btn>
+              <Btn href={href(lang, "/classes")} variant="line" arrow={false}>{h.secondary}</Btn>
             </div>
           </div>
           <div className="rise mx-auto w-full max-w-[440px]" style={d(300)}>
             <ResultsCard t={t} />
           </div>
         </div>
-        <ul className="wrap check grid gap-x-8 gap-y-3 border-t border-line py-6 text-[0.95rem] sm:grid-cols-2 lg:grid-cols-4">
-          {h.trust.map((item, i) => (
-            <li key={item} className="rise" style={d(400 + i * 60)}>
-              {item}
-            </li>
+        <dl className="wrap grid grid-cols-2 border-t border-line lg:grid-cols-4">
+          {h.stats.map((s, i) => (
+            <div
+              key={s.value}
+              className="rise flex flex-col-reverse gap-1 border-line py-6 pr-4 max-lg:even:pl-5 max-lg:nth-[n+3]:border-t lg:border-l lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
+              style={d(380 + i * 70)}
+            >
+              <dt className="text-[0.9rem] text-ink-2">{s.label}</dt>
+              <dd className="num font-serif text-[2.2rem] leading-none font-semibold text-navy">{s.value}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
 
-      {/* results so far */}
+      {/* never big classes */}
+      <section className="relative overflow-hidden bg-navy text-white">
+        <Image src={mark} alt="" aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 w-[420px] opacity-[0.07] max-md:w-[280px]" />
+        <div className="wrap relative grid items-center gap-8 py-16 md:grid-cols-[1fr_1.1fr] md:py-20">
+          <h2 className="h-section reveal">{h.smallTitle}</h2>
+          <p className="reveal text-[1.15rem] leading-relaxed text-white/85" style={d(80)}>{h.smallText}</p>
+        </div>
+      </section>
+
+      {/* method */}
       <section className="section">
         <div className="wrap">
-          <SectionTitle title={h.statsTitle} />
-          <dl className="mt-10 grid gap-4 sm:grid-cols-3">
-            {site.stats.map((s, i) => (
-              <div key={s.key} className="card reveal p-6" style={d(i * 80)}>
-                <dd className="num font-serif text-[2.6rem] leading-none font-semibold text-navy">
-                  {s.value ?? <Ph label={t.common.placeholder} />}
-                </dd>
-                <dt className="muted mt-3">{h.statLabels[s.key]}</dt>
-              </div>
+          <SectionTitle eyebrow={h.methodEyebrow} title={h.methodTitle} />
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {h.method.map((m, i) => (
+              <li key={m.title} className="card reveal p-7" style={d(i * 90)}>
+                <span className="num grid h-10 w-10 place-items-center rounded-full bg-navy font-serif text-[1.2rem] font-semibold text-white">{i + 1}</span>
+                <h3 className="h-card mt-5">{m.title}</h3>
+                <p className="muted mt-2">{m.text}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
+          <p className="reveal mt-6 max-w-[70ch] border-l-4 border-gold pl-4 text-[1.05rem] text-ink-2">{h.pace}</p>
+        </div>
+      </section>
+
+      {/* why */}
+      <section className="section mist">
+        <div className="wrap">
+          <SectionTitle title={h.whyTitle} />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {h.why.map((w, i) => (
+              <article key={w.title} className="card reveal p-6" style={d((i % 3) * 70)}>
+                <span className="block h-1 w-10 rounded-full bg-gold" aria-hidden="true" />
+                <h3 className="h-card mt-4">{w.title}</h3>
+                <p className="muted mt-2 text-[0.98rem]">{w.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* formats */}
+      <section className="section">
+        <div className="wrap">
+          <SectionTitle title={h.formatsTitle} />
+          <div className="mt-10"><Formats t={t} /></div>
+        </div>
+      </section>
+
+      {/* founder */}
+      <section className="section mist">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div className="reveal relative mx-auto w-full max-w-[420px] lg:order-2">
+            <PhBlock label={`${t.common.placeholder} · photo of Zeyu`} className="aspect-[4/5] w-full" />
+            <div className="absolute -bottom-5 -left-4 rounded-2xl bg-navy px-5 py-3 text-white shadow-[0_20px_40px_-20px_rgb(16_39_68/0.6)]">
+              <span className="num block font-serif text-[2rem] leading-none font-semibold">{site.founderPoints}</span>
+              <span className="text-[0.8rem] text-white/80">{h.stats[3].label}</span>
+            </div>
+          </div>
+          <div>
+            <SectionTitle eyebrow={h.founderEyebrow} title={h.founderTitle} />
+            <p className="lede reveal mt-5" style={d(120)}>{h.founderText}</p>
+          </div>
         </div>
       </section>
 
       {/* subjects */}
-      <section className="section mist">
+      <section className="section">
         <div className="wrap">
           <SectionTitle title={h.subjectsTitle} lede={h.subjectsLede} />
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <div className="reveal"><SubjectList t={t} level="lc" /></div>
             <div className="reveal" style={d(80)}><SubjectList t={t} level="jc" /></div>
           </div>
-          <div className="card reveal mt-4 flex flex-wrap items-center justify-between gap-4 p-6" style={d(140)}>
-            <div>
-              <h3 className="h-card">{h.masterclass.title}</h3>
-              <p className="muted mt-1 max-w-[60ch]">{h.masterclass.text}</p>
-            </div>
-            <Btn href={href(lang, "/subjects")} variant="line" small>{t.common.learnMore}</Btn>
-          </div>
-        </div>
-      </section>
-
-      {/* how it works */}
-      <section className="section">
-        <div className="wrap">
-          <SectionTitle title={h.howTitle} />
-          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {h.how.map((step, i) => (
-              <li key={step.title} className="reveal border-t-2 border-navy pt-5" style={d(i * 80)}>
-                <span className="num font-serif text-[1.6rem] font-semibold text-navy">{i + 1}</span>
-                <h3 className="h-card mt-2">{step.title}</h3>
-                <p className="muted mt-2 text-[0.98rem]">{step.text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -109,54 +144,43 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* pricing preview */}
+      {/* how to start */}
       <section className="section">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-          <SectionTitle title={h.pricingTitle} lede={h.pricingLede} />
-          <div className="card reveal overflow-hidden">
-            <table className="w-full text-left">
-              <thead className="bg-mist text-[0.85rem] text-ink-2">
-                <tr>
-                  <th className="px-5 py-3 font-semibold"></th>
-                  <th className="px-5 py-3 font-semibold">{t.pricingPage.oneToOne}</th>
-                  <th className="px-5 py-3 font-semibold">{t.pricingPage.group}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(["lc", "jc"] as const).map((lv) => (
-                  <tr key={lv} className="border-t border-line">
-                    <th className="px-5 py-4 font-semibold">{t.levels[lv]}</th>
-                    <td className="px-5 py-4"><Price value={site.prices[lv].oneToOne} t={t} /></td>
-                    <td className="px-5 py-4"><Price value={site.prices[lv].group} t={t} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="border-t border-line px-5 py-3 text-[0.85rem] text-ink-3">{t.common.perLesson}</p>
-          </div>
+        <div className="wrap">
+          <SectionTitle title={h.howTitle} />
+          <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {h.how.map((step, i) => (
+              <li key={step.title} className="reveal border-t-2 border-navy pt-5" style={d(i * 80)}>
+                <span className="num font-serif text-[1.6rem] font-semibold text-gold-ink">{i + 1}</span>
+                <h3 className="h-card mt-2">{step.title}</h3>
+                <p className="muted mt-2 text-[0.98rem]">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* reviews */}
-      <section className="section mist">
-        <div className="wrap">
-          <SectionTitle title={h.reviewsTitle} />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {site.reviews.map((r, i) => (
-              <div key={i} className="reveal" style={d(i * 80)}><ReviewCard review={r} t={t} /></div>
-            ))}
+      {site.showReviews ? (
+        <section className="section mist">
+          <div className="wrap">
+            <SectionTitle title={h.reviewsTitle} />
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {site.reviews.map((r, i) => (
+                <div key={i} className="reveal" style={d(i * 80)}><ReviewCard review={r} t={t} /></div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* faq */}
-      <section className="section">
+      <section className={site.showReviews ? "section" : "section mist"}>
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionTitle title={h.faqTitle} />
             <div className="reveal mt-6"><Btn href={href(lang, "/faq")} variant="line" small>{t.common.seeAll}</Btn></div>
           </div>
-          <div className="reveal"><Faq items={t.faqPage.items.slice(0, 4)} /></div>
+          <div className="reveal"><Faq items={t.faqPage.items.slice(0, 5)} /></div>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Ph, PhBlock } from "@/components/ui";
+import markWhite from "@/public/brand/logo-mark-white.png";
 import type { Dict } from "@/content/en";
 import { site, type Review, type Tutor } from "@/site.config";
 
@@ -15,7 +16,7 @@ export function ResultsCard({ t }: { t: Dict }) {
     <figure className="card overflow-hidden shadow-[0_30px_60px_-30px_rgb(19_41_75/0.35)]">
       <figcaption className="flex items-center justify-between bg-navy px-6 py-4 text-white">
         <span className="text-[0.8rem] font-semibold tracking-[0.12em] uppercase">{r.label}</span>
-        <span className="font-serif text-[1.3rem] font-semibold" aria-hidden="true">π</span>
+        <Image src={markWhite} alt="" aria-hidden="true" className="h-7 w-auto" />
       </figcaption>
       <table className="num w-full text-[0.95rem]">
         <thead className="sr-only">
@@ -81,7 +82,7 @@ export function TutorCard({ tutor, t }: { tutor: Tutor; t: Dict }) {
           </div>
           <div>
             <dt className="text-ink-3">{t.tutorsPage.teaches}</dt>
-            <dd>{tutor.subjects.map((s) => t.subjectNames[s] ?? s).join(", ")}</dd>
+            <dd>{tutor.subjects.length ? tutor.subjects.map((s) => t.subjectNames[s] ?? s).join(", ") : <Ph label={`${t.common.placeholder} · subjects`} />}</dd>
           </div>
         </dl>
       </div>
@@ -102,10 +103,6 @@ export function ReviewCard({ review, t }: { review: Review; t: Dict }) {
       </figcaption>
     </figure>
   );
-}
-
-export function Price({ value }: { value: number | null; t?: Dict }) {
-  return value == null ? <Ph label="€ --" /> : <span className="num">€{value}</span>;
 }
 
 export const LC_SUBJECTS = ["Maths", "Applied Maths", "Physics", "Chemistry", "Biology", "English"];

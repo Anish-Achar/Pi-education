@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
-/* Pi Education · first draft
-   Layout: bright, orderly pages with a deep-navy accent; gold is kept for the
-   one action we want (book a free trial). Colours are placeholders until the
-   real logo arrives: change them here and the whole site follows. */
+/* Pi Education
+   Layout: bright, orderly pages in the logo's navy, with its gold kept for the
+   one action we want (book a free trial) and small highlights. */
 :root {
   --paper: #ffffff;
   --mist: #f3f6fa;
-  --ink: #0e1a2b;
+  --ink: #0c1a2e;
   --ink-2: #3c4a5e;
   --ink-3: #5a677a;
-  --navy: #13294b;
-  --navy-2: #1d3b6a;
-  --gold: #f2b33d;
-  --gold-2: #f6c565;
+  --navy: #102744;
+  --navy-2: #1b3a63;
+  --gold: #c9a063;
+  --gold-2: #d9b57f;
+  /* the logo gold, darkened so small text on white stays readable (5:1) */
+  --gold-ink: #7d5c26;
   --line: rgb(14 26 43 / 0.1);
   --line-2: rgb(14 26 43 / 0.18);
   --maxw: 1180px;
@@ -32,6 +33,7 @@
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
   --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --font-sans: var(--font-inter), "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
@@ -79,7 +81,7 @@
   .btn:active { transform: scale(0.98); }
   .btn svg { width: 16px; height: 16px; transition: translate .3s var(--ease-out); }
   .btn:hover svg { translate: 3px 0; }
-  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
   .btn-gold:hover { background: var(--gold-2); }
   .btn-navy { background: var(--navy); color: #fff; }
   .btn-navy:hover { background: var(--navy-2); }

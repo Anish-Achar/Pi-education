@@ -1,14 +1,22 @@
-/**
- * PLACEHOLDER LOGO: a simple π mark until Pi Education's real logo files arrive.
- * Replace this component's contents with their logo (SVG preferred).
- */
-export function Logo() {
+import Image from "next/image";
+import mark from "@/public/brand/logo-mark.png";
+import markWhite from "@/public/brand/logo-mark-white.png";
+import wordmark from "@/public/brand/logo-wordmark.png";
+import wordmarkWhite from "@/public/brand/logo-wordmark-white.png";
+
+/** Pi Education's logo laid out in a row: the π-and-cap mark, then the wordmark. */
+export function Logo({ onDark = false, size = 40, compact = false }: { onDark?: boolean; size?: number; compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-navy font-serif text-[1.35rem] leading-none font-semibold text-white" aria-hidden="true">
-        π
-      </span>
-      <span className="font-serif text-[1.2rem] font-semibold tracking-[-0.01em] text-ink">Pi Education</span>
+      <Image src={onDark ? markWhite : mark} alt={compact ? "Pi Education" : ""} height={size} style={{ width: "auto", height: size }} priority />
+      <Image
+        src={onDark ? wordmarkWhite : wordmark}
+        alt="Pi Education"
+        className={compact ? "max-[479px]:hidden" : undefined}
+        height={Math.round(size * 0.42)}
+        style={{ width: "auto", height: Math.round(size * 0.42) }}
+        priority
+      />
     </span>
   );
 }

@@ -9,8 +9,9 @@ export function Footer({ lang, t }: { lang: string; t: Dict }) {
     <footer className="border-t border-line bg-paper">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo />
-          <p className="muted mt-4 max-w-[34ch] text-[0.95rem]">{t.footer.tagline}</p>
+          <Logo size={44} />
+          <p className="eyebrow mt-4 !text-gold-ink">{t.common.tagline}</p>
+          <p className="muted mt-3 max-w-[34ch] text-[0.95rem]">{t.footer.tagline}</p>
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow">{t.footer.pages}</p>
