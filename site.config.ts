@@ -48,7 +48,7 @@ export const site = {
 
   /** TODO: real tutor details, the subjects each teaches, and photos (put photos in /public/tutors/). */
   tutors: [
-    { name: "Zeyu Huang", course: null, points: 625, subjects: [], photo: "/tutors/zeyu-huang.jpg", founder: true },
+    { name: "Zeyu “Kobe” Huang", course: null, points: 625, subjects: [], photo: "/tutors/zeyu-huang.jpg", founder: true },
     {
       name: "Tanmai Hanumanthu",
       course: null,

@@ -89,8 +89,8 @@ export const zh: Dict = {
     subjectsTitle: "开设[[科目]]",
     subjectsLede: "每门科目都由在该科目取得H1的导师授课。",
     founderEyebrow: "创始人",
-    founderTitle: "Zeyu Huang，高考[[625]]分",
-    founderText: "Zeyu 在高考中取得满分。他亲自编写和修订 Pi Education 的所有笔记，并亲自主讲每周免费大师课。",
+    founderTitle: "Zeyu “Kobe” Huang，高考[[625]]分",
+    founderText: "Kobe 在高考中取得满分。他亲自编写和修订 Pi Education 的所有笔记，并亲自主讲每周免费大师课。",
     howTitle: "如何[[开始]]",
     how: [
       { title: "预约免费试听", text: "30分钟线上免费课程，没有任何承诺。" },
@@ -154,7 +154,7 @@ export const zh: Dict = {
     storyTitle: "我们的故事",
     story: [
       "Pi Education 的初衷很简单：最适合帮助学生备考的人，是最近刚刚在考试中取得高分的人。",
-      "我们的创始人 Zeyu Huang 高考获得625分，即满分。他亲自编写和修订所有笔记，并主讲每周免费大师课。此后加入的每位导师都是高考成绩位列前3%的圣三一大学学生。",
+      "我们的创始人 Zeyu “Kobe” Huang 高考获得625分，即满分。他亲自编写和修订所有笔记，并主讲每周免费大师课。此后加入的每位导师都是高考成绩位列前3%的圣三一大学学生。",
       "我们只开一对一或两人小班。这样导师才能准确发现学生卡在哪里，并当场解决。",
     ],
     valuesTitle: "我们的理念",

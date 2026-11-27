@@ -88,9 +88,9 @@ export const en = {
     subjectsTitle: "Subjects we [[teach]]",
     subjectsLede: "Every subject is taught by a tutor who got a H1 in it.",
     founderEyebrow: "Led by our founder",
-    founderTitle: "Zeyu Huang, [[625]] points",
+    founderTitle: "Zeyu “Kobe” Huang, [[625]] points",
     founderText:
-      "Zeyu scored the maximum possible in the Leaving Cert. He writes and revises all of Pi Education's notes, and runs the free weekly masterclasses himself.",
+      "Kobe scored the maximum possible in the Leaving Cert. He writes and revises all of Pi Education's notes, and runs the free weekly masterclasses himself.",
     howTitle: "How to get [[started]]",
     how: [
       { title: "Book a free trial", text: "A free 30-minute class online, with no commitment." },
@@ -154,7 +154,7 @@ export const en = {
     storyTitle: "Our story",
     story: [
       "Pi Education started with a simple idea: the best people to prepare students for the Leaving Cert are the ones who aced it most recently.",
-      "Our founder, Zeyu Huang, scored 625 points, the maximum possible. He writes and revises all of our notes and runs our free weekly masterclasses. Every tutor since is a Trinity College student in the top 3% of Leaving Cert results.",
+      "Our founder, Zeyu “Kobe” Huang, scored 625 points, the maximum possible. He writes and revises all of our notes and runs our free weekly masterclasses. Every tutor since is a Trinity College student in the top 3% of Leaving Cert results.",
       "We only teach one-to-one or in pairs. It's how a tutor can see exactly where a student is stuck, and fix it there and then.",
     ],
     valuesTitle: "What we care about",

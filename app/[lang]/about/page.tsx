@@ -26,9 +26,9 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
               {p.story.map((para) => <p key={para}>{para}</p>)}
             </div>
             <figure className="reveal mt-8 flex items-center gap-5">
-              <Image src={zeyu} alt="Zeyu Huang" placeholder="blur" sizes="112px" className="h-28 w-28 rounded-full object-cover ring-4 ring-gold" />
+              <Image src={zeyu} alt="Zeyu “Kobe” Huang" placeholder="blur" sizes="112px" className="h-28 w-28 rounded-full object-cover ring-4 ring-gold" />
               <figcaption>
-                <span className="block font-semibold">Zeyu Huang</span>
+                <span className="block font-semibold">Zeyu “Kobe” Huang</span>
                 <span className="text-[0.95rem] text-ink-3">{t.common.founder} · {t.home.stats[3].value} {t.common.points}</span>
               </figcaption>
             </figure>
