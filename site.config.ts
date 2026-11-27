@@ -12,6 +12,8 @@ export type Tutor = {
   /** Leaving Cert points, e.g. 625. */
   points: number | null;
   subjects: string[];
+  /** Leaving Cert grades to show, e.g. [["H1", "Maths"], ["H2", "Computer Science"]]. */
+  grades?: [string, string][];
   photo: string | null;
   founder?: boolean;
 };
@@ -46,8 +48,15 @@ export const site = {
 
   /** TODO: real tutor details, the subjects each teaches, and photos (put photos in /public/tutors/). */
   tutors: [
-    { name: "Zeyu Huang", course: null, points: 625, subjects: [], photo: null, founder: true },
-    { name: null, course: null, points: null, subjects: [], photo: null },
+    { name: "Zeyu Huang", course: null, points: 625, subjects: [], photo: "/tutors/zeyu-huang.jpg", founder: true },
+    {
+      name: "Tanmai Hanumanthu",
+      course: null,
+      points: 613,
+      subjects: [],
+      grades: [["H1", "Maths"], ["H1", "Applied Maths"], ["H1", "Physics"], ["H1", "Chemistry"], ["H1", "Biology"], ["H2", "Computer Science"]],
+      photo: "/tutors/tanmai-hanumanthu.jpg",
+    },
     { name: null, course: null, points: null, subjects: [], photo: null },
     { name: null, course: null, points: null, subjects: [], photo: null },
   ] as Tutor[],

@@ -44,6 +44,7 @@ export const zh: Dict = {
     Biology: "生物",
     English: "英语",
     Science: "科学",
+    "Computer Science": "计算机科学",
   },
   home: {
     eyebrow: "线上补习 · 高考与初中会考",
@@ -143,6 +144,7 @@ export const zh: Dict = {
     lede: "Pi Education 的每位导师都是圣三一大学在读生，高考成绩600分以上、位列前3%，并在所教科目中取得H1。",
     course: "所读专业",
     teaches: "教授科目",
+    grades: "高考成绩",
     badges: ["高考600分以上", "成绩位列前3%", "所教科目H1", "都柏林圣三一大学"],
   },
   aboutPage: {

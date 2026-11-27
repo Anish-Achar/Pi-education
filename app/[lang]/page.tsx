@@ -6,11 +6,12 @@ import { ResultsCard, ReviewCard, SubjectList, TutorCard } from "@/components/ca
 import { CountUp } from "@/components/CountUp";
 import { Rich } from "@/components/Rich";
 import { Symbols } from "@/components/Symbols";
-import { Btn, d, PhBlock, SectionTitle } from "@/components/ui";
+import { Btn, d, SectionTitle } from "@/components/ui";
 import { LC_SUBJECTS, JC_SUBJECTS } from "@/components/cards";
 import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 import mark from "@/public/brand/logo-mark-white.png";
+import zeyu from "@/public/tutors/zeyu-huang.jpg";
 import { site } from "@/site.config";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
@@ -118,7 +119,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="section mist">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div className="reveal relative mx-auto w-full max-w-[420px] lg:order-2">
-            <PhBlock label={`${t.common.placeholder} · photo of Zeyu`} className="aspect-[4/5] w-full" />
+            <Image src={zeyu} alt="Zeyu Huang, founder of Pi Education" placeholder="blur" sizes="(min-width: 1024px) 420px, 90vw" className="aspect-[4/5] w-full rounded-[20px] object-cover object-top shadow-[0_30px_60px_-30px_rgb(16_39_68/0.45)]" />
             <div className="absolute -bottom-5 -left-4 rounded-2xl bg-navy px-5 py-3 text-white shadow-[0_20px_40px_-20px_rgb(16_39_68/0.6)]">
               <span className="num block font-serif text-[2rem] leading-none font-semibold">{site.founderPoints}</span>
               <span className="text-[0.8rem] text-white/80">{h.stats[3].label}</span>

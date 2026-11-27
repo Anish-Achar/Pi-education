@@ -1,6 +1,8 @@
 import { CtaBand } from "@/components/CtaBand";
 import { ResultsCard } from "@/components/cards";
-import { d, PageHead, PhBlock, SectionTitle } from "@/components/ui";
+import Image from "next/image";
+import { d, PageHead, SectionTitle } from "@/components/ui";
+import zeyu from "@/public/tutors/zeyu-huang.jpg";
 import { getDict } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 
@@ -23,7 +25,13 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
             <div className="reveal mt-6 grid gap-4 text-[1.05rem] text-ink-2">
               {p.story.map((para) => <p key={para}>{para}</p>)}
             </div>
-            <PhBlock label={`${t.common.placeholder} · photo of the founder / team`} className="reveal mt-8 aspect-[16/9]" />
+            <figure className="reveal mt-8 flex items-center gap-5">
+              <Image src={zeyu} alt="Zeyu Huang" placeholder="blur" sizes="112px" className="h-28 w-28 rounded-full object-cover ring-4 ring-gold" />
+              <figcaption>
+                <span className="block font-semibold">Zeyu Huang</span>
+                <span className="text-[0.95rem] text-ink-3">{t.common.founder} · {t.home.stats[3].value} {t.common.points}</span>
+              </figcaption>
+            </figure>
           </div>
           <div className="reveal mx-auto w-full max-w-[420px]" style={d(100)}><ResultsCard t={t} /></div>
         </div>

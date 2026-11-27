@@ -60,7 +60,7 @@ export function TutorCard({ tutor, t }: { tutor: Tutor; t: Dict }) {
   return (
     <article className="card lift flex h-full flex-col overflow-hidden">
       {tutor.photo ? (
-        <Image src={tutor.photo} alt={tutor.name ?? ""} width={600} height={600} className="aspect-square w-full object-cover" />
+        <Image src={tutor.photo} alt={tutor.name ?? ""} width={800} height={800} sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw" className="aspect-square w-full object-cover object-top" />
       ) : (
         <PhBlock label={t.common.placeholder + " · photo"} className="aspect-square w-full rounded-none border-x-0 border-t-0" />
       )}
@@ -81,6 +81,18 @@ export function TutorCard({ tutor, t }: { tutor: Tutor; t: Dict }) {
             <dt className="text-ink-3">{t.tutorsPage.course}</dt>
             <dd>{tutor.course ? `${tutor.course}, ${t.common.tcd}` : <Ph label={`${t.common.placeholder} · ${t.common.tcd}`} />}</dd>
           </div>
+          {tutor.grades?.length ? (
+            <div>
+              <dt className="text-ink-3">{t.tutorsPage.grades}</dt>
+              <dd className="mt-1 flex flex-wrap gap-1.5">
+                {tutor.grades.map(([g, sub]) => (
+                  <span key={sub} className={`rounded-md px-2 py-0.5 text-[0.8rem] font-semibold ${g === "H1" ? "bg-navy text-white" : "bg-mist text-navy"}`}>
+                    {g} · {t.subjectNames[sub] ?? sub}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ) : null}
           <div>
             <dt className="text-ink-3">{t.tutorsPage.teaches}</dt>
             <dd>{tutor.subjects.length ? tutor.subjects.map((s) => t.subjectNames[s] ?? s).join(", ") : <Ph label={`${t.common.placeholder} · subjects`} />}</dd>

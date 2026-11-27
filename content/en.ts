@@ -42,6 +42,7 @@ export const en = {
     Biology: "Biology",
     English: "English",
     Science: "Science",
+    "Computer Science": "Computer Science",
   } as Record<string, string>,
   home: {
     eyebrow: "Online grinds · Leaving Cert & Junior Cycle",
@@ -143,6 +144,7 @@ export const en = {
     lede: "Every Pi Education tutor is a current Trinity College student who scored 600+ in the Leaving Cert, is in the top 3% of Leaving Cert results, and got a H1 in the subject they teach.",
     course: "Course",
     teaches: "Teaches",
+    grades: "Leaving Cert",
     badges: ["600+ Leaving Cert points", "Top 3% of Leaving Cert results", "H1 in their subject", "Trinity College Dublin"],
   },
   aboutPage: {
