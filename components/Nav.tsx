@@ -20,7 +20,10 @@ export function Nav({ lang, t }: { lang: string; t: Dict["nav"] }) {
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
+    const behind = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .sticky-cta"));
+    behind.forEach((el) => (el.inert = true));
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
     };

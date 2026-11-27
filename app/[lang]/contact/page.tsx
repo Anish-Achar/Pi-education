@@ -1,6 +1,6 @@
 import { ContactForm } from "@/components/Forms";
-import { d, PageHead } from "@/components/ui";
-import { getDict } from "@/lib/i18n";
+import { Btn, d, PageHead } from "@/components/ui";
+import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 import { site } from "@/site.config";
 
@@ -22,6 +22,11 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
             <p className="eyebrow">{p.emailLabel}</p>
             <a href={`mailto:${site.email}`} className="link mt-2 block text-[1.15rem] font-semibold break-words">{site.email}</a>
             <p className="muted mt-4">{p.languages}</p>
+            <div className="card grid-bg mt-10 p-6">
+              <h2 className="h-card">{p.trialTitle}</h2>
+              <p className="muted mt-2 text-[0.97rem]">{p.trialText}</p>
+              <div className="mt-5"><Btn href={href(lang, "/book")}>{t.common.trialCta}</Btn></div>
+            </div>
           </div>
           <div className="card reveal p-6 sm:p-8" style={d(80)}>
             <ContactForm t={t.form} />

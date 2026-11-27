@@ -63,6 +63,7 @@ export const zh: Dict = {
       maths: "数学",
       subject: "科目",
       bonus: "高级数学加分",
+      others: "其他五门科目",
       total: "总分",
       note: "六门H1，加上高级数学加分，达到满分。",
     },
@@ -146,6 +147,8 @@ export const zh: Dict = {
     teaches: "教授科目",
     grades: "高考成绩",
     badges: ["高考600分以上", "成绩位列前3%", "所教科目H1", "都柏林圣三一大学"],
+    everyTitle: "每位 Pi 导师",
+    everyCta: "免费试听",
   },
   aboutPage: {
     eyebrow: "关于我们",
@@ -168,6 +171,8 @@ export const zh: Dict = {
   faqPage: {
     eyebrow: "常见问题",
     title: "常见问题[[解答]]",
+    askTitle: "还有其他问题？",
+    askText: "欢迎给我们留言，或在30分钟免费试听课上直接提问。",
     items: [
       { q: "免费试听课如何进行？", a: "预约一节30分钟线上课。孩子会与导师见面并体验一节真实课程，无需付费，也没有继续上课的义务。" },
       { q: "课程收费多少？", a: "费用取决于年级和课程类型，请联系我们了解具体方案。首次30分钟试听课免费。" },
@@ -188,6 +193,8 @@ export const zh: Dict = {
     lede: "对课程、导师或收费有疑问？请给我们留言，我们会尽快回复。",
     emailLabel: "电子邮箱",
     languages: "我们乐意用中文或英文与家长沟通。",
+    trialTitle: "想先试听一节课？",
+    trialText: "预约30分钟免费试听课，由在该科目取得H1的导师授课，没有任何承诺。",
   },
   form: {
     parentName: "家长姓名",

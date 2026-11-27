@@ -6,7 +6,7 @@ import { site } from "@/site.config";
 
 export function Footer({ lang, t }: { lang: string; t: Dict }) {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="border-t border-line bg-paper" data-hide-sticky>
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo size={44} />

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { plain } from "@/components/Rich";
+
 import { getDict, href, HTML_LANG, isLocale } from "@/lib/i18n";
+
+const OG_IMAGE = { url: "/og-image.png", width: 1200, height: 630, alt: "Pi Education: online grinds from students who scored 600+" };
 
 /** Title, description and language alternates for one page. */
 export function meta(lang: string, path: string, rawTitle?: string): Metadata {
@@ -13,6 +16,7 @@ export function meta(lang: string, path: string, rawTitle?: string): Metadata {
       canonical: href(lang, path),
       languages: { "en-IE": href("en", path), "zh-Hans": href("zh", path), "x-default": href("en", path) },
     },
-    openGraph: { title: title ? `${title} · Pi Education` : t.meta.siteTitle, description: t.meta.description, locale: isLocale(lang) ? HTML_LANG[lang].replace("-", "_") : "en_IE", type: "website" },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+    openGraph: { images: [OG_IMAGE], title: title ? `${title} · Pi Education` : t.meta.siteTitle, description: t.meta.description, locale: isLocale(lang) ? HTML_LANG[lang].replace("-", "_") : "en_IE", type: "website" },
   };
 }

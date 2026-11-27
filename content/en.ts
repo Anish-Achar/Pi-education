@@ -7,7 +7,7 @@ export const en = {
   meta: {
     siteTitle: "Pi Education · Online Leaving Cert & Junior Cycle grinds",
     description:
-      "Online one-to-one and small-group grinds for Leaving Cert and Junior Cycle, with Trinity College tutors in the top 3% of Leaving Cert results. Book a free 30-minute trial class.",
+      "One-to-one and small-group online grinds for Leaving Cert and Junior Cycle, from Trinity College tutors in the top 3%. Book a free 30-minute trial.",
   },
   nav: {
     home: "Home",
@@ -28,7 +28,7 @@ export const en = {
     points: "points",
     learnMore: "Learn more",
     seeAll: "See all",
-    trialCta: "Book a free 30-min trial",
+    trialCta: "Book a free 30‑min trial",
     founder: "Founder",
     tcd: "Trinity College Dublin",
     tagline: "Study smarter. Achieve more.",
@@ -61,6 +61,7 @@ export const en = {
       maths: "Maths",
       subject: "Subject",
       bonus: "Higher Level Maths bonus",
+      others: "Five other subjects",
       total: "Total",
       note: "Six H1 grades plus the Higher Level Maths bonus: the highest score possible.",
     },
@@ -104,7 +105,7 @@ export const en = {
     faqTitle: "Common {{questions}}",
   },
   cta: {
-    title: "Try a ((free)) 30-minute class.",
+    title: "Try a ((free)) 30‑minute class.",
     text: "Meet a tutor, see how a class works and decide afterwards. No payment and no commitment.",
     or: "or email",
   },
@@ -146,6 +147,8 @@ export const en = {
     teaches: "Teaches",
     grades: "Leaving Cert",
     badges: ["600+ Leaving Cert points", "Top 3% of Leaving Cert results", "H1 in their subject", "Trinity College Dublin"],
+    everyTitle: "Every Pi tutor",
+    everyCta: "Meet one free",
   },
   aboutPage: {
     eyebrow: "About",
@@ -168,6 +171,8 @@ export const en = {
   faqPage: {
     eyebrow: "FAQ",
     title: "Questions and [[answers]]",
+    askTitle: "Still have a question?",
+    askText: "Send us a message, or ask it during a free 30‑minute trial class.",
     items: [
       { q: "How does the free trial work?", a: "Book a 30-minute online class. Your child meets a tutor and tries a real lesson. There's no payment and no obligation to continue." },
       { q: "How much do classes cost?", a: "Fees depend on the level and the type of class, so please get in touch and we'll explain the options. The first 30-minute trial class is free." },
@@ -188,6 +193,8 @@ export const en = {
     lede: "Questions about classes, tutors or fees? Send us a message and we'll reply as soon as we can.",
     emailLabel: "Email",
     languages: "We're happy to talk with parents in English or Chinese.",
+    trialTitle: "Rather try a class first?",
+    trialText: "Book a free 30‑minute trial. Your child meets a tutor who got a H1 in the subject, with no commitment.",
   },
   form: {
     parentName: "Parent's name",
@@ -216,7 +223,7 @@ export const en = {
   },
   bookPage: {
     eyebrow: "Free trial",
-    title: "Book a [[free]] 30-minute trial",
+    title: "Book a [[free]] 30‑minute trial",
     lede: "Tell us a little about your child and when suits you. We'll confirm a time and match them with a tutor who got a H1 in the subject.",
     coverTitle: "In the trial",
     cover: ["Meet a tutor who got a H1 in the subject", "Try a real lesson", "Talk about goals and the exam", "Ask anything, with no commitment"],

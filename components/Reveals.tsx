@@ -7,6 +7,7 @@ import { useEffect } from "react";
 export function Reveals() {
   const pathname = usePathname();
   useEffect(() => {
+    (window as unknown as { __rz?: boolean }).__rz = true;
     document.documentElement.classList.add("js");
     const io = new IntersectionObserver(
       (entries) => {

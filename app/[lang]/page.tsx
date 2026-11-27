@@ -2,7 +2,7 @@ import Image from "next/image";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq } from "@/components/Faq";
 import { Formats } from "@/components/Formats";
-import { ResultsCard, ReviewCard, SubjectList, TutorCard } from "@/components/cards";
+import { ResultsCard, ReviewCard, SubjectList, CredentialsCard, TutorCard } from "@/components/cards";
 import { CountUp } from "@/components/CountUp";
 import { Rich } from "@/components/Rich";
 import { Symbols } from "@/components/Symbols";
@@ -12,7 +12,8 @@ import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 import mark from "@/public/brand/logo-mark-white.png";
 import zeyu from "@/public/tutors/zeyu-huang.jpg";
-import { site } from "@/site.config";
+import { site, siteUrl, visibleTutors } from "@/site.config";
+import { DRAFT } from "@/lib/draft";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -24,8 +25,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getDict(lang);
   const h = t.home;
 
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: site.name,
+    url: siteUrl,
+    logo: `${siteUrl}/brand/logo-full.png`,
+    email: site.email,
+    description: t.meta.description,
+    slogan: t.common.tagline,
+    areaServed: { "@type": "Country", name: "Ireland" },
+    founder: { "@type": "Person", name: "Zeyu Huang", alternateName: "Kobe" },
+    availableLanguage: ["English", "Chinese"],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
       {/* hero */}
       <section className="grid-bg relative overflow-hidden border-b border-line">
         <Symbols className="max-md:opacity-60" />
@@ -151,9 +167,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Btn href={href(lang, "/tutors")} variant="line" small>{t.common.seeAll}</Btn>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {site.tutors.map((tutor, i) => (
+            {visibleTutors(DRAFT).map((tutor, i) => (
               <div key={i} className="reveal" style={d(i * 70)}><TutorCard tutor={tutor} t={t} /></div>
             ))}
+            {visibleTutors(DRAFT).length % 4 !== 0 ? (
+              <div className="reveal" style={d(200)}><CredentialsCard t={t} bookHref={href(lang, "/book")} /></div>
+            ) : null}
           </div>
         </div>
       </section>

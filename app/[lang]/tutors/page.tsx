@@ -1,9 +1,10 @@
 import { CtaBand } from "@/components/CtaBand";
-import { TutorCard } from "@/components/cards";
+import { CredentialsCard, TutorCard } from "@/components/cards";
 import { d, PageHead } from "@/components/ui";
-import { getDict } from "@/lib/i18n";
+import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
-import { site } from "@/site.config";
+import { visibleTutors } from "@/site.config";
+import { DRAFT } from "@/lib/draft";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/tutors">) {
   const { lang } = await params;
@@ -25,9 +26,12 @@ export default async function Tutors({ params }: PageProps<"/[lang]/tutors">) {
       <section className="section">
         <h2 className="sr-only">{t.tutorsPage.title}</h2>
         <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {site.tutors.map((tutor, i) => (
+          {visibleTutors(DRAFT).map((tutor, i) => (
             <div key={i} className="reveal" style={d(i * 70)}><TutorCard tutor={tutor} t={t} /></div>
           ))}
+          {visibleTutors(DRAFT).length % 4 !== 0 ? (
+            <div className="reveal" style={d(200)}><CredentialsCard t={t} bookHref={href(lang, "/book")} /></div>
+          ) : null}
         </div>
       </section>
       <CtaBand lang={lang} t={t} />

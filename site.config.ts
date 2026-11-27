@@ -40,6 +40,12 @@ export const site = {
 
   /** The founder's Leaving Cert result, shown on the home page. */
   founderPoints: 625,
+  /**
+   * TODO: the founder's five other H1 subjects (Higher Level Maths is already shown),
+   * e.g. ["Physics", "Chemistry", "Applied Maths", "Biology", "English"].
+   * Until all five are filled in, the card shows "Five other subjects".
+   */
+  founderOtherSubjects: [] as string[],
 
   /** Prices are deliberately not shown on the site (client's request). */
 
@@ -74,3 +80,8 @@ export const siteUrl: string = site.domain
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000";
+
+/** Tutors to show: on the live site, only those with a name filled in. */
+export function visibleTutors(draft: boolean): Tutor[] {
+  return draft ? site.tutors : site.tutors.filter((t) => t.name);
+}

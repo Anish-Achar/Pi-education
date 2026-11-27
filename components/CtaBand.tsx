@@ -7,7 +7,7 @@ import { site } from "@/site.config";
 
 export function CtaBand({ lang, t }: { lang: string; t: Dict }) {
   return (
-    <section className="on-dark grid-bg-dark relative overflow-hidden bg-navy text-white">
+    <section className="on-dark grid-bg-dark relative overflow-hidden bg-navy text-white" data-hide-sticky>
       <Symbols />
       <div className="wrap relative grid items-center gap-8 py-16 md:grid-cols-[1.4fr_1fr] md:py-20">
         <div>
