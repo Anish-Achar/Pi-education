@@ -8,6 +8,17 @@ export const en = {
     siteTitle: "Pi Education · Online Leaving Cert & Junior Cycle grinds",
     description:
       "One-to-one and small-group online grinds for Leaving Cert and Junior Cycle, from Trinity College tutors in the top 3%. Book a free 30-minute trial.",
+    /** A description for each page, shown under its title in Google results. The home page uses the one above. */
+    pages: {
+      "/classes": "Online one-to-one and pair grinds for Leaving Cert and Junior Cycle: 60-minute recorded classes, homework set for your child's level, and free weekly masterclasses.",
+      "/tutors": "Our tutors are Trinity College students who scored 600+ in the Leaving Cert and got a H1 in the subject they teach: Maths, Applied Maths, Physics, Chemistry, Biology and English.",
+      "/about": "Pi Education was founded by Zeyu “Kobe” Huang, who scored the maximum 625 Leaving Cert points. Online grinds from Trinity College students who've just done the exam.",
+      "/faq": "Answers about our online Leaving Cert and Junior Cycle grinds: class sizes, subjects, homework, recordings, tutors, language and payment.",
+      "/contact": "Contact Pi Education about online Leaving Cert and Junior Cycle grinds, tutors or fees. We're happy to talk with parents in English or Chinese.",
+      "/book": "Book a free 30-minute online trial class with a Trinity College tutor who got a H1 in the subject. No payment and no commitment.",
+      "/privacy": "How Pi Education handles parents' and students' information, including class recordings and your data protection rights.",
+      "/reviews": "What parents and students say about Pi Education's online Leaving Cert and Junior Cycle grinds.",
+    },
   },
   nav: {
     home: "Home",
