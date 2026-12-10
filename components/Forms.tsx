@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import type { Dict } from "@/content/en";
@@ -73,9 +74,12 @@ const Honeypot = () => (
   <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute h-0 w-0 opacity-0" />
 );
 
-function Footer({ status, label, t, message }: { status: Status; label: string; t: F; message: string }) {
+function Footer({ status, label, t, message, privacyHref }: { status: Status; label: string; t: F; message: string; privacyHref: string }) {
   return (
     <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <p className="w-full text-[0.8rem] text-ink-3">
+        {t.privacyNote}<Link href={privacyHref} className="link">{t.privacyLink}</Link>{t.privacyEnd}
+      </p>
       <button type="submit" className="btn btn-gold" disabled={status === "sending"}>
         {status === "sending" ? t.sending : label}
       </button>
@@ -87,7 +91,7 @@ function Footer({ status, label, t, message }: { status: Status; label: string; 
 }
 
 /** The free-trial request: everything Pi Education asked to collect. */
-export function TrialForm({ t }: { t: F }) {
+export function TrialForm({ t, privacyHref }: { t: F; privacyHref: string }) {
   const id = useId();
   const f = (n: string) => `${id}-${n}`;
   const labels = {
@@ -133,13 +137,13 @@ export function TrialForm({ t }: { t: F }) {
         <textarea id={f("message")} name="message" className="field" />
       </Field>
       <Honeypot />
-      <Footer status={status} label={t.sendTrial} t={t} message={message} />
+      <Footer status={status} label={t.sendTrial} t={t} message={message} privacyHref={privacyHref} />
     </form>
   );
 }
 
 /** A general enquiry. */
-export function ContactForm({ t }: { t: F }) {
+export function ContactForm({ t, privacyHref }: { t: F; privacyHref: string }) {
   const id = useId();
   const f = (n: string) => `${id}-${n}`;
   const labels = { parentName: t.parentName, phone: t.phone, email: t.email, message: t.message };
@@ -161,7 +165,7 @@ export function ContactForm({ t }: { t: F }) {
         <textarea id={f("message")} name="message" required className="field" />
       </Field>
       <Honeypot />
-      <Footer status={status} label={t.send} t={t} message={message} />
+      <Footer status={status} label={t.send} t={t} message={message} privacyHref={privacyHref} />
     </form>
   );
 }

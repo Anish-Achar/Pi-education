@@ -47,6 +47,22 @@ export const site = {
    */
   founderOtherSubjects: [] as string[],
 
+  /**
+   * TODO (from Kobe): the business details Irish law expects a business website to show.
+   * Shown in the footer once filled in. Leave `registration` null if the business isn't registered.
+   */
+  business: {
+    /** Who runs Pi Education, e.g. "Zeyu Huang, trading as Pi Education" or "Pi Education Ltd". */
+    legalName: null as string | null,
+    /** A postal address, e.g. "12 Main Street, Dublin 4, D04 XXXX". */
+    address: null as string | null,
+    /** e.g. "Registered business name no. 123456" or "Company no. 123456". */
+    registration: null as string | null,
+  },
+
+  /** Turn on once Kobe has confirmed the terms in content/en.ts and content/zh.ts (termsPage). */
+  showTerms: false,
+
   /** Prices are deliberately not shown on the site (client's request). */
 
   /** Turn on once real reviews are added below. */

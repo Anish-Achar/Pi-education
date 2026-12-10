@@ -29,7 +29,7 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
             </div>
           </div>
           <div className="card reveal p-6 sm:p-8" style={d(80)}>
-            <ContactForm t={t.form} />
+            <ContactForm t={t.form} privacyHref={href(lang, "/privacy")} />
           </div>
         </div>
       </section>

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { Ph } from "@/components/ui";
+import { DRAFT } from "@/lib/draft";
 import type { Dict } from "@/content/en";
 import { href, NAV } from "@/lib/i18n";
 import { site } from "@/site.config";
 
 export function Footer({ lang, t }: { lang: string; t: Dict }) {
+  const b = site.business;
+  const businessLine = [b.legalName, b.address, b.registration].filter(Boolean).join(" · ");
   return (
     <footer className="border-t border-line bg-paper" data-hide-sticky>
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -28,6 +32,13 @@ export function Footer({ lang, t }: { lang: string; t: Dict }) {
                 {t.footer.privacy}
               </Link>
             </li>
+            {site.showTerms || DRAFT ? (
+              <li>
+                <Link href={href(lang, "/terms")} className="muted hover:text-ink">
+                  {t.footer.terms}
+                </Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
         <div>
@@ -51,6 +62,12 @@ export function Footer({ lang, t }: { lang: string; t: Dict }) {
           © {process.env.NEXT_PUBLIC_BUILD_YEAR ?? "2026"} {site.name}. {t.footer.rights}
         </p>
         <p>{t.footer.madeBy}</p>
+        <p className="w-full">{t.footer.independent}</p>
+        {businessLine ? (
+          <p className="w-full">{businessLine}</p>
+        ) : DRAFT ? (
+          <p className="w-full"><Ph label={`${t.footer.business}: legal name · postal address · registration no.`} /></p>
+        ) : null}
       </div>
     </footer>
   );

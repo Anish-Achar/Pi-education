@@ -1,6 +1,6 @@
 import { TrialForm } from "@/components/Forms";
 import { d, PageHead } from "@/components/ui";
-import { getDict } from "@/lib/i18n";
+import { getDict, href } from "@/lib/i18n";
 import { meta } from "@/lib/meta";
 import { site } from "@/site.config";
 
@@ -27,7 +27,7 @@ export default async function Book({ params }: PageProps<"/[lang]/book">) {
             </p>
           </div>
           <div className="card reveal p-6 sm:p-8" style={d(80)}>
-            <TrialForm t={t.form} />
+            <TrialForm t={t.form} privacyHref={href(lang, "/privacy")} />
           </div>
         </div>
       </section>
