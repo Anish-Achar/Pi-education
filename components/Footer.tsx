@@ -61,7 +61,10 @@ export function Footer({ lang, t }: { lang: string; t: Dict }) {
         <p>
           © {process.env.NEXT_PUBLIC_BUILD_YEAR ?? "2026"} {site.name}. {t.footer.rights}
         </p>
-        <p>{t.footer.madeBy}</p>
+        <p>
+          {t.footer.madeBy}
+          <a href={site.creditUrl} className="underline decoration-current/40 underline-offset-2 hover:text-gold-ink hover:decoration-current">rezonance</a>
+        </p>
         <p className="w-full">{t.footer.independent}</p>
         {businessLine ? (
           <p className="w-full">{businessLine}</p>

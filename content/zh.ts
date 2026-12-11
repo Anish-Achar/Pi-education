@@ -283,7 +283,7 @@ export const zh: Dict = {
     contact: "联系方式",
     privacy: "隐私政策",
     rights: "保留所有权利。",
-    madeBy: "网站由 rezonance 制作",
+    madeBy: "网站制作：",
     independent: "Pi Education 为独立机构，与都柏林圣三一大学无隶属关系。",
     business: "商家信息",
     terms: "服务条款",

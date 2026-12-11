@@ -30,6 +30,9 @@ export const site = {
   domain: "pieducation.ie",
   email: "pieducation.ie@gmail.com",
 
+  /** The "Site by rezonance" footer credit links here. Change to rezonance's final domain when it has one. */
+  creditUrl: "https://rezonance.netlify.app/",
+
   /**
    * Where the free-trial and contact forms go.
    * "netlify": collected by Netlify Forms (see the Forms tab in Netlify; turn on email

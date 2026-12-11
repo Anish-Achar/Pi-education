@@ -284,7 +284,7 @@ export const en = {
     contact: "Contact",
     privacy: "Privacy",
     rights: "All rights reserved.",
-    madeBy: "Website by rezonance",
+    madeBy: "Site by ",
     independent: "Pi Education is independent and not affiliated with Trinity College Dublin.",
     business: "Business details",
     terms: "Terms",
